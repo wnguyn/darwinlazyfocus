@@ -6,16 +6,16 @@ use std::boxed::Box;
 mod handle;
 
 pub struct Config {
-    delay: u8,
+    delay: u32,
     // more later on (for absolute sure...)
 }
 
 impl Config {
     pub fn new() -> Self 
     {
-        let delay: u8  = env::var("DELAY")
+        let delay: u32 = env::var("DELAY")
             .unwrap()
-            .parse::<u8>()
+            .parse::<u32>()
             .unwrap();
         Self {
             delay,
